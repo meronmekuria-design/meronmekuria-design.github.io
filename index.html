@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meron Mekuria Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a student engineer's portfolio, clear and confident
+   IDEA a labelled parts box: the page is cut into flat colour blocks like a component kit
+   PICTURE an illustrated workstation: monitor running a Linux terminal, with project cards around it
+   COLOUR white ground, black ink, emerald #00a86b block, pale pink #ffd6e0 block
+   TYPE Schibsted Grotesk 800 display + Schibsted Grotesk text
+   LAYOUT laptop: title block left, emerald picture block right, pink strip below; phone: title, picture, links */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef6f1);--soft:light-dark(#4a4f4c,#a9bcb2);--em:light-dark(#00a86b,#0c8f5c);--em-d:light-dark(#007a4d,#0a6f48);--pink:light-dark(#ffd6e0,#3a1f27);--pink-ink:light-dark(#3b0f1c,#ffd6e0);--line:light-dark(#0b0b0b,#2f4a3d);--card:light-dark(#ffffff,#0a2017)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+.logo{font-weight:800;font-size:18px;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.links a{text-decoration:none;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a:focus-visible{border-color:var(--em)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border-bottom:2px solid var(--line)}
+.intro{padding:clamp(28px,5vw,72px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.photo{width:140px;height:140px;border-radius:50%;object-fit:cover;display:block}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0;text-wrap:balance}
+.role{font-size:20px;font-weight:700;margin:0}
+.lead{font-size:17px;max-width:34em;margin:0;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--line);font-weight:700;text-decoration:none;background:var(--bg)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+.pic{background:var(--em);display:flex;align-items:center;justify-content:center;padding:clamp(16px,3vw,40px);border-left:2px solid var(--line)}
+.pic svg{width:100%;height:auto;max-height:460px}
+.strip{background:var(--pink);color:var(--pink-ink);border-bottom:2px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:0}
+.facts div{padding:20px max(2vw,16px);border-right:2px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:800;white-space:nowrap}
+.facts span{font-size:15px}
+h2{font-size:clamp(30px,3.6vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 24px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.proj{border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column}
+.proj .art{height:170px;border-bottom:2px solid var(--line)}
+.proj .art svg{width:100%;height:100%;display:block}
+.proj .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj h3{font-size:24px;line-height:1.1;margin:0;font-weight:800}
+.meta{font-size:14px;color:var(--soft);margin:0}
+.proj ul,.job ul{margin:0;padding-left:20px}
+.proj li,.job li{margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;font-weight:700;padding:4px 10px;border:1.5px solid var(--line);white-space:nowrap}
+.award{display:flex;gap:10px;align-items:center;background:var(--pink);color:var(--pink-ink);padding:10px 12px;font-weight:700;font-size:15px}
+.alt{background:light-dark(#f2faf6,#071a12);border-block:2px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
+.job{padding:0 0 26px;margin-bottom:26px;border-bottom:1.5px solid var(--line)}
+.job:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.job h3{font-size:21px;margin:0;line-height:1.2}
+.when{font-size:14px;color:var(--soft);margin:2px 0 10px;white-space:nowrap}
+.skills{display:grid;gap:16px}
+.sk{border:2px solid var(--line);background:var(--card);padding:16px 18px}
+.sk h3{margin:0 0 10px;font-size:17px}
+.sk .tags{padding-top:0}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.school{border-top:6px solid var(--em);padding-top:14px}
+.school h3{margin:0;font-size:21px;line-height:1.2}
+.school p{margin:8px 0 0}
+footer{background:var(--ink);color:var(--bg)}
+footer h2{margin-bottom:12px}
+footer p{margin:0 0 18px;max-width:36em}
+.contact{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:17px}
+.contact a{font-weight:700}
+.small{font-size:13px;opacity:.75;margin-top:28px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.pic{border-left:0;border-top:2px solid var(--line)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.projects,.edu{grid-template-columns:minmax(0,1fr)}.facts div{border-right:0;border-bottom:2px solid var(--line)}.facts div:last-child{border-bottom:0}}
+@media(prefers-reduced-motion:no-preference){.cursor{animation:blink 1.1s steps(1) infinite}}
+@keyframes blink{50%{opacity:0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Meron Mekuria</a>
+  <div class="links">
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="intro">
+    <img class="photo" src="meron.jpg" alt="Photo of Meron Mekuria" width="140" height="140">
+    <h1>Meron Mekuria</h1>
+    <p class="role">Computer Engineering student · IT support</p>
+    <p class="lead">I study Computer Engineering at San José State University and hold an A.S. in Information Technology Systems from Mission College. I have supported 300+ devices at Stanford University, built team software with Agile/Scrum, and I'm growing toward AI and autonomous agents.</p>
+    <div class="btns">
+      <a class="btn main" href="#projects">See my projects</a>
+      <a class="btn" href="https://www.linkedin.com/in/meron-mekuria/">LinkedIn</a>
+    </div>
+  </div>
+  <div class="pic" aria-hidden="true">
+    <svg viewBox="0 0 540 420" role="img">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1f18"/><stop offset="1" stop-color="#06120c"/></linearGradient>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b2b"/><stop offset="1" stop-color="#111"/></linearGradient>
+      </defs>
+      <!-- desk shadow -->
+      <ellipse cx="270" cy="392" rx="230" ry="16" fill="#00663f" opacity=".55"/>
+      <!-- stand -->
+      <path d="M240 330 h60 l14 52 h-88z" fill="#1a1a1a"/>
+      <path d="M240 330 h22 l-6 52 h-30z" fill="#333"/>
+      <rect x="196" y="378" width="148" height="12" rx="3" fill="#111"/>
+      <!-- monitor -->
+      <rect x="60" y="40" width="420" height="292" rx="14" fill="url(#body)"/>
+      <rect x="62" y="42" width="416" height="4" rx="2" fill="#555"/>
+      <rect x="76" y="56" width="388" height="256" rx="6" fill="url(#scr)"/>
+      <!-- window bar -->
+      <rect x="76" y="56" width="388" height="26" rx="6" fill="#1d3329"/>
+      <circle cx="94" cy="69" r="5" fill="#ff6b81"/><circle cx="110" cy="69" r="5" fill="#ffd6e0"/><circle cx="126" cy="69" r="5" fill="#00a86b"/>
+      <text x="270" y="73" fill="#9fc9b4" font-size="11" text-anchor="middle" font-family="ui-monospace,Menlo,monospace">mary@linux: ~/reservify</text>
+      <g font-family="ui-monospace,Menlo,monospace" font-size="13">
+        <text x="92" y="108" fill="#00d488">$</text><text x="106" y="108" fill="#e9f5ef">./book.sh --room 204</text>
+        <text x="92" y="130" fill="#9fc9b4">checking availability...</text>
+        <text x="92" y="152" fill="#9fc9b4">mysql&gt; INSERT INTO bookings</text>
+        <text x="92" y="174" fill="#00d488">✓ booking saved</text>
+        <text x="92" y="204" fill="#00d488">$</text><text x="106" y="204" fill="#e9f5ef">python3 report.py</text>
+        <text x="92" y="226" fill="#9fc9b4">guests: 48   rooms: 30</text>
+        <text x="92" y="256" fill="#00d488">$</text><rect class="cursor" x="106" y="245" width="9" height="15" fill="#e9f5ef"/>
+      </g>
+      <!-- poll card (Spartan Vibe) -->
+      <g transform="translate(330 150) rotate(4)">
+        <rect x="4" y="6" width="176" height="150" rx="10" fill="#00663f" opacity=".5"/>
+        <rect width="176" height="150" rx="10" fill="#fff" stroke="#0b0b0b" stroke-width="2"/>
+        <text x="16" y="28" font-size="14" font-weight="800" fill="#0b0b0b" font-family="Schibsted Grotesk,sans-serif">Campus poll</text>
+        <rect x="16" y="44" width="144" height="18" rx="4" fill="#f0f0f0"/><rect x="16" y="44" width="104" height="18" rx="4" fill="#00a86b"/>
+        <rect x="16" y="72" width="144" height="18" rx="4" fill="#f0f0f0"/><rect x="16" y="72" width="62" height="18" rx="4" fill="#ffd6e0"/>
+        <rect x="16" y="100" width="144" height="18" rx="4" fill="#f0f0f0"/><rect x="16" y="100" width="36" height="18" rx="4" fill="#0b0b0b"/>
+        <text x="16" y="138" font-size="11" fill="#4a4f4c" font-family="Schibsted Grotesk,sans-serif">Spartan Vibe</text>
+      </g>
+      <!-- certificate ribbon -->
+      <g transform="translate(18 236) rotate(-6)">
+        <rect x="4" y="6" width="150" height="104" rx="8" fill="#00663f" opacity=".5"/>
+        <rect width="150" height="104" rx="8" fill="#ffd6e0" stroke="#0b0b0b" stroke-width="2"/>
+        <circle cx="34" cy="40" r="18" fill="#00a86b" stroke="#0b0b0b" stroke-width="2"/>
+        <path d="M24 56 l-6 28 l16 -10 l16 10 l-6 -28" fill="#00a86b" stroke="#0b0b0b" stroke-width="2"/>
+        <path d="M26 40 l6 6 l11 -12" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="64" y="26" width="70" height="8" rx="3" fill="#3b0f1c"/>
+        <rect x="64" y="42" width="56" height="6" rx="3" fill="#3b0f1c" opacity=".45"/>
+        <rect x="64" y="54" width="62" height="6" rx="3" fill="#3b0f1c" opacity=".45"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="strip">
+  <div class="wrap facts">
+    <div><b>300+</b><span>devices supported at Stanford</span></div>
+    <div><b>100+</b><span>IT tickets closed in ServiceNow</span></div>
+    <div><b>20%</b><span>faster device setup after my workflow changes</span></div>
+    <div><b>A.S.</b><span>Information Technology Systems</span></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="projects">
+      <article class="proj">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="170" fill="#00a86b"/>
+            <g fill="#fff" stroke="#0b0b0b" stroke-width="2">
+              <rect x="40" y="30" width="150" height="110" rx="8"/>
+              <rect x="210" y="30" width="150" height="50" rx="8"/>
+              <rect x="210" y="90" width="150" height="50" rx="8"/>
+            </g>
+            <rect x="56" y="50" width="100" height="12" rx="3" fill="#0b0b0b"/>
+            <rect x="56" y="76" width="118" height="14" rx="4" fill="#ffd6e0"/>
+            <rect x="56" y="98" width="80" height="14" rx="4" fill="#00a86b"/>
+            <rect x="56" y="120" width="50" height="10" rx="3" fill="#0b0b0b" opacity=".3"/>
+            <g fill="#ffb800"><path d="M228 55 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z"/><path d="M256 55 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z"/><path d="M284 55 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z"/></g>
+            <rect x="226" y="106" width="96" height="8" rx="3" fill="#0b0b0b"/>
+            <rect x="226" y="120" width="70" height="8" rx="3" fill="#0b0b0b" opacity=".3"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Spartan Vibe</h3>
+          <p class="meta">Campus community platform · Team project, San José State University · Fall 2026</p>
+          <ul>
+            <li>Co-developing a platform where SJSU students create polls, post ratings, and join campus discussions, on a 4-person Agile/Scrum team.</li>
+            <li>Own the requirements and user stories for the account and profile management feature.</li>
+            <li>Delivering the full product life cycle over 7 two-week sprints: requirements, system design, UI design, test cases, demo, and documentation.</li>
+          </ul>
+          <div class="tags"><span>Agile/Scrum</span><span>Requirements</span><span>UI design</span><span>Testing</span></div>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="170" fill="#ffd6e0"/>
+            <rect x="60" y="22" width="280" height="126" rx="8" fill="#fff" stroke="#0b0b0b" stroke-width="2"/>
+            <rect x="60" y="22" width="280" height="28" rx="8" fill="#0b0b0b"/>
+            <g fill="#fff" stroke="#0b0b0b" stroke-width="1.5">
+              <rect x="78" y="64" width="52" height="34" rx="4"/><rect x="140" y="64" width="52" height="34" rx="4"/><rect x="202" y="64" width="52" height="34" rx="4"/><rect x="264" y="64" width="52" height="34" rx="4"/>
+            </g>
+            <rect x="140" y="64" width="52" height="34" rx="4" fill="#00a86b" stroke="#0b0b0b" stroke-width="1.5"/>
+            <rect x="264" y="64" width="52" height="34" rx="4" fill="#00a86b" stroke="#0b0b0b" stroke-width="1.5"/>
+            <rect x="78" y="112" width="120" height="22" rx="4" fill="#00a86b"/>
+            <rect x="208" y="116" width="108" height="14" rx="3" fill="#0b0b0b" opacity=".25"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>Reservify</h3>
+          <p class="meta">Hotel booking system · CIS 045 Linux Administration, Mission College · Spring 2023</p>
+          <ul>
+            <li>Built a hotel booking system with my team, the Code Crusaders, including a user interface and a contact database.</li>
+            <li>Worked on Linux with Shell, Perl, Python, and MySQL.</li>
+          </ul>
+          <div class="award">★ Certificate of Achievement from the instructor for outstanding performance</div>
+          <div class="tags"><span>Linux</span><span>Shell</span><span>Perl</span><span>Python</span><span>MySQL</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="experience">
+  <div class="wrap two">
+    <div>
+      <h2>Experience</h2>
+      <div class="job">
+        <h3>IT Support Specialist (Internship), Stanford University</h3>
+        <p class="when">Stanford, CA · 07/2023 – 01/2024</p>
+        <ul>
+          <li>Provided onsite and remote support to faculty, staff, and students.</li>
+          <li>Resolved hardware and software issues across 300+ devices and conference room systems.</li>
+          <li>Closed 100+ ServiceNow requests with clear, detailed documentation.</li>
+          <li>Supported Google Workspace and SaaS tools, and maintained Zoom/AV systems for hybrid meetings.</li>
+          <li>Improved device setup workflows, reducing deployment time by 20%.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="sk"><h3>Collaboration tools</h3><div class="tags"><span>Google Workspace</span><span>Microsoft Office</span><span>Zoom</span><span>ServiceNow</span></div></div>
+        <div class="sk"><h3>Technical</h3><div class="tags"><span>Troubleshooting</span><span>Windows</span><span>macOS</span><span>Linux</span><span>Networking</span><span>Cybersecurity basics</span><span>AV systems</span></div></div>
+        <div class="sk"><h3>Programming</h3><div class="tags"><span>Python</span><span>Shell scripting</span><span>Perl</span><span>MySQL</span><span>Agile/Scrum</span></div></div>
+        <div class="sk"><h3>Professional</h3><div class="tags"><span>Communication</span><span>Attention to detail</span><span>Time management</span><span>Problem-solving</span><span>Teamwork</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="school">
+        <h3>San José State University</h3>
+        <p class="meta">Bachelor of Science in Computer Engineering · Currently enrolled</p>
+        <p>Coursework: Software Engineering, Computer Organization, Probability and Statistics, Linear Algebra</p>
+      </div>
+      <div class="school">
+        <h3>Mission College</h3>
+        <p class="meta">Associate of Science in Information Technology Systems · Also completed an IT Career Training Program</p>
+        <p>Coursework: Networking, Linux System Operations, Operating Systems, Computing with Python, Artificial Intelligence, A+ Training</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <h2>Let's connect</h2>
+    <p>I'm looking for internships in IT and engineering. The best way to reach me is email or LinkedIn.</p>
+    <div class="contact">
+      <span>missmekuria@gmail.com</span>
+      <span>meron.mekuria@sjsu.edu</span>
+      <a href="https://www.linkedin.com/in/meron-mekuria/">linkedin.com/in/meron-mekuria</a>
+      <span>Sunnyvale, CA</span>
+    </div>
+    <p class="small">© 2026 Meron Mekuria</p>
+  </div>
+</footer>
+</body>
+</html>
